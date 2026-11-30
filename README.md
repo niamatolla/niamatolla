@@ -9,6 +9,20 @@ Most of my projects are about making inference and data pipelines **fast, measur
 
 ## Featured Projects
 
+### LLM Inference Labs: Hands-On Experiments in How LLMs Run at Inference · [repo](https://github.com/niamatolla/AI-Inference)
+
+From-scratch experiments on where inference time actually goes and how serving systems claw it back. Each lab measures on real hardware (Apple M1 / NVIDIA T4), explains the result from first principles, and ships a short written report with plots.
+
+**Labs so far:**
+
+- **Prefill vs. Decode (no KV cache)**: hand-wrote GPT-2's generation loop and timed every forward pass. A 4* longer prompt raised prefill only ~2.75*, exposing a fixed per-pass cost from reading the weights
+- **Roofline (M1 vs. T4)**: measured effective memory bandwidth, computed arithmetic intensity for a GPT-2 matmul, and placed the Lab 1 timings on the roofline. Decode sits far below the ridge point: memory-bound, using a fraction of peak compute
+- **KV Cache**: added a KV cache and compared against uncached decoding (~16 ms vs ~66 ms per token at position 200). Verified cache size against the formula and showed it grows linearly with context and users, which makes memory the serving bottleneck
+
+*Planned:* GPU profiling · batching · quantization
+
+**Tech Stack:** Python • PyTorch • Hugging Face Transformers • Apple Silicon (MPS) • CUDA (T4) • matplotlib
+
 ### Netpulse: UDP Latency Load Tester with a C++ Measurement Core · [repo](https://github.com/niamatolla/Netpulse)
 
 Pushes a network path with a controlled, rising stream of UDP packets and measures exactly *how and when* it degrades using tail latency, not averages. It finds the knee: the load where p99 and loss spike while p50 still looks fine.
