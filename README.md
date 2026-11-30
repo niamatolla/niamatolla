@@ -23,6 +23,8 @@ From-scratch experiments on where inference time actually goes and how serving s
 
 **Tech Stack:** Python • PyTorch • Hugging Face Transformers • Apple Silicon (MPS) • CUDA (T4) • matplotlib
 
+---
+
 ### Netpulse: UDP Latency Load Tester with a C++ Measurement Core · [repo](https://github.com/niamatolla/Netpulse)
 
 Pushes a network path with a controlled, rising stream of UDP packets and measures exactly *how and when* it degrades using tail latency, not averages. It finds the knee: the load where p99 and loss spike while p50 still looks fine.
