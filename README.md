@@ -1,7 +1,7 @@
 
 <img width="1200" height="650" alt="Capture d’écran, le 2026-10-15 à 16 47 02" src="https://github.com/user-attachments/assets/b49dc7e6-2af4-484a-bafb-4fc9baf7e41f" />
 
-I'm a Computer Engineering student at the University of Ottawa working at the layer where **ML meets systems** :serving models, batching requests, and benchmarking what actually happens to latency under load. I care about tail latency over averages, and measurement over vibes.
+I'm a Computer Engineering student at the University of Ottawa working at the layer where **ML meets systems**: serving models, batching requests, and benchmarking what actually happens to latency under load. I care about tail latency over averages, and measurement over vibes.
 
 Most of my projects are about making inference and data pipelines **fast, measurable, and reliable**.
 
