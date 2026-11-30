@@ -5,7 +5,7 @@ I'm a Computer Engineering student at the University of Ottawa working at the la
 
 Most of my projects are about making inference and data pipelines **fast, measurable, and reliable**.
 
-🔧 **Open to Summer 2027 internships** in AI infrastructure / inference.
+**Open to Summer 2027 internships**: software engineering, AI engineering, and AI infrastructure / inference.
 
 ## Featured Projects
 
