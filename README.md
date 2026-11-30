@@ -15,7 +15,7 @@ From-scratch experiments on where inference time actually goes and how serving s
 
 **Labs so far:**
 
-- **Prefill vs. Decode (no KV cache)**: hand-wrote GPT-2's generation loop and timed every forward pass. A 4* longer prompt raised prefill only ~2.75*, exposing a fixed per-pass cost from reading the weights
+- **Prefill vs. Decode (no KV cache)**: hand-wrote GPT-2's generation loop and timed every forward pass. A 4x longer prompt raised prefill only ~2.75x, exposing a fixed per-pass cost from reading the weights
 - **Roofline (M1 vs. T4)**: measured effective memory bandwidth, computed arithmetic intensity for a GPT-2 matmul, and placed the Lab 1 timings on the roofline. Decode sits far below the ridge point: memory-bound, using a fraction of peak compute
 - **KV Cache**: added a KV cache and compared against uncached decoding (~16 ms vs ~66 ms per token at position 200). Verified cache size against the formula and showed it grows linearly with context and users, which makes memory the serving bottleneck
 
