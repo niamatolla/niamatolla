@@ -136,7 +136,6 @@ Open-Meteo API  (free, no key, updates hourly)
  - Custom Cursor rules, agent, and skill
 
 **Tech Stack:** Python • FastAPI • SQLAlchemy • SQLite • Pydantic Settings • Docker • Docker Compose • Pytest • GitHub Actions • Cursor
- ElevenLabs API • PostgreSQL • WebSocket (ws) • node:test . *(team stack also: MediaPipe • Canvas 2D • Presage/SmartSpectra • Render)*
 
 ---
 
