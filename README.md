@@ -18,10 +18,11 @@ From-scratch experiments on where inference time actually goes and how serving s
 - **Prefill vs. Decode (no KV cache)**: hand-wrote GPT-2's generation loop and timed every forward pass. A 4x longer prompt raised prefill only ~2.75x, exposing a fixed per-pass cost from reading the weights
 - **Roofline (M1 vs. T4)**: measured effective memory bandwidth, computed arithmetic intensity for a GPT-2 matmul, and placed the Lab 1 timings on the roofline. Decode sits far below the ridge point: memory-bound, using a fraction of peak compute
 - **KV Cache**: added a KV cache and compared against uncached decoding (~16 ms vs ~66 ms per token at position 200). Verified cache size against the formula and showed it grows linearly with context and users, which makes memory the serving bottleneck
+- **Batching & the Throughput-Latency Curve**:  batched up to 256 prompts into one KV-cache decode loop (left padding, attention masks, position ids), checked every row against its single-prompt run, and swept batch size. Up to B=8 batching is nearly free (5.5x throughput for 1.5x latency), and B=256 reaches 20x throughput. The knee came at B ≈ 8–16, not the B ≈ 90 the roofline predicts, because each user's KV cache keeps decode memory-bound and MPS reaches only ~15% of peak compute.
 
-*Planned:* GPU profiling · batching · quantization
+*Planned:* continueous batching · GPU profiling · batching · quantization
 
-**Tech Stack:** Python • PyTorch • Hugging Face Transformers • Apple Silicon (MPS) • CUDA (T4) • matplotlib
+**Tech Stack:** Python • PyTorch • Hugging Face Transformers • MPS • CUDA (T4) • matplotlib
 
 ---
 
