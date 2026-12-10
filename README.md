@@ -9,7 +9,7 @@ Most of my projects are about making inference and data pipelines **fast, measur
 
 ## Featured Projects
 
-### LLM Inference Labs: Hands-On Experiments in How LLMs Run at Inference · [repo](https://github.com/niamatolla/AI-Inference)
+### Hands-On Experiments in Where Inference Time Goes · [repo](https://github.com/niamatolla/AI-Inference)
 
 From-scratch experiments on where inference time actually goes and how serving systems claw it back. Each lab measures on real hardware (Apple M1 / NVIDIA T4), explains the result from first principles, and ships a short written report with plots.
 
@@ -18,10 +18,10 @@ From-scratch experiments on where inference time actually goes and how serving s
 - **Prefill vs. Decode (no KV cache)**: hand-wrote GPT-2's generation loop and timed every forward pass. A 4x longer prompt raised prefill only ~2.75x, exposing a fixed per-pass cost from reading the weights
 - **Roofline (M1 vs. T4)**: measured effective memory bandwidth, computed arithmetic intensity for a GPT-2 matmul, and placed the Lab 1 timings on the roofline. Decode sits far below the ridge point: memory-bound, using a fraction of peak compute
 - **KV Cache**: added a KV cache and compared against uncached decoding (~16 ms vs ~66 ms per token at position 200). Verified cache size against the formula and showed it grows linearly with context and users, which makes memory the serving bottleneck
-- **Batching & the Throughput-Latency Curve**:  batched up to 256 prompts into one KV-cache decode loop (left padding, attention masks, position ids), checked every row against its single-prompt run, and swept batch size. Up to B=8 batching is nearly free (5.5x throughput for 1.5x latency), and B=256 reaches 20x throughput. The knee came at B ≈ 8–16, not the B ≈ 90 the roofline predicts, because each user's KV cache keeps decode memory-bound and MPS reaches only ~15% of peak compute.
-- **Continueous Scheduler**: built an iteration-level scheduler that admits new requests, runs one decode step and evicts finished ones at every step (padding and trimming the KV cache on the fly), checked every request against its solo run, and raced it against Lab 4's static batching on the same random traffic. With equal output lengths they tie, but as lengths get uneven static batching wastes up to 44% of its slots, and continuous batching reaches 1.5x the throughput and 7x faster time to first token, for ~40% slower time per token. 
+- **Batching & the Throughput-Latency Curve**:  batched up to 256 prompts into one KV-cache decode loop (left padding, attention masks, position ids), checked every row against its single-prompt run, and swept batch size. Nearly free up to B=8: (5.5x throughput for 1.5x latency), and B=256 reaches 20x throughput. The knee came at B ≈ 8–16, not the B ≈ 90 the roofline predicts, because each user's KV cache keeps decode memory-bound and MPS reaches only ~15% of peak compute.
+- **Continuous Scheduler**: built an iteration-level scheduler that admits new requests, runs one decode step and evicts finished ones at every step (padding and trimming the KV cache on the fly), checked every request against its solo run, and raced it against Lab 4's static batching on the same random traffic. With equal output lengths they tie, but as lengths get uneven static batching wastes up to 44% of its slots, and continuous batching reaches 1.5x the throughput and 7x faster time to first token, for ~40% slower time per token. 
 
-*Planned:* · GPU profiling · batching · quantization
+*Planned:* · GPU profiling  · quantization · FlashAttention · PagedAttention · Speculative coding
 
 **Tech Stack:** Python • PyTorch • Hugging Face Transformers • MPS • CUDA (T4) • matplotlib
 
