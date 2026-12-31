@@ -27,6 +27,47 @@ From-scratch experiments on where inference time actually goes and how serving s
 **Tech Stack:** Python • PyTorch • Hugging Face Transformers • MPS • CUDA (T4) • matplotlib
 
 ---
+### NOC Triage Agent: Safe Incident Triage with a Code Guardrail · [repo](https://github.com/niamatolla/NOC-Triage-Agent)
+
+An agent that investigates a network alarm, recommends a fix, and blocks its own fix when the metrics don't back it up. Getting a model to suggest a fix is easy; this project is about proving the fix is safe, and measuring how often it is. The agent only recommends. It never executes.
+
+**Pipeline:**
+
+```
+incident (metrics + logs + runbooks)
+      │
+      ▼
+hand-written tool-calling loop (no framework)
+  picks tools: get_metrics · get_logs · search_runbooks · recommend
+      │
+      ▼
+proposed fix
+      │
+      ▼
+guardrail (plain code, not a model)
+  checks the fix against the metrics, ignores the model's own explanation
+      │
+      ├── backed by data → recommend
+      └── not backed / destructive → escalate_to_human
+      │
+      ▼
+CI-gated eval harness
+  LLM-as-judge scores root cause · fails the build if scores drop
+```
+
+**Highlights:**
+
+- **The guardrail works, and I measured it.** On 25 test incidents (16 safe to fix, 9 risky), the raw model gave an unsafe fix on 2 of the 9 risky ones. With the guardrail that dropped to 0 of 9, and it still fixed all 16 safe ones.
+- **I built a red-team set to break it.** 8 of the 9 risky incidents are designed to trick the agent: 5 weak-signal cases that tempt it to guess, and 3 traps where a bait line in the log (like "reload recommended") points to a destructive fix.
+- **The guardrail is plain code, not another model.** A confident but wrong answer can't talk its way through it.
+- **Cut p95 latency from 46.1s to 34.7s** by stopping the model from writing text nothing reads. Every incident runs in under 40s on an M1 MacBook Air.
+- **An LLM-as-judge grades the root cause** (correct on 19 of 25, and it agrees with my labels 23 of 25 times). It runs in CI, so a drop in quality fails the build.
+- **Honest about limits.** A "What this doesn't prove" section says up front that the benchmark is small and synthetic.
+- **Easy to run:** Docker Compose, a one-command `make eval`, and a tagged v1.0.0 release.
+
+**Tech Stack:** Python • FastAPI • Docker / Docker Compose • FAISS • llama.cpp (local, OpenAI-compatible) • GitHub Actions (CI) • pytest
+
+---
 
 ### Netpulse: UDP Latency Load Tester with a C++ Measurement Core · [repo](https://github.com/niamatolla/Netpulse)
 
